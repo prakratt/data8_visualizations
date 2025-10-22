@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Confidence Intervals - Interactive Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Understanding Bootstrap Confidence Intervals</h1>
+            <p class="subtitle">An interactive exploration of statistical inference</p>
+        </header>
+
+        <section class="explanation">
+            <h2>What is Bootstrapping?</h2>
+            <p>
+                <strong>Bootstrapping</strong> is a powerful statistical technique that allows us to estimate the variability
+                of a statistic by resampling from our original sample. When we don't know the population distribution,
+                we can treat our sample as a stand-in for the population and resample from it <em>with replacement</em>.
+            </p>
+
+            <h3>How It Works</h3>
+            <ol>
+                <li><strong>Original Sample:</strong> We start with a sample drawn from an unknown population</li>
+                <li><strong>Resample:</strong> We repeatedly draw new samples (with replacement) from our original sample</li>
+                <li><strong>Calculate Statistic:</strong> For each resample, we calculate the statistic of interest (like the mean)</li>
+                <li><strong>Build Distribution:</strong> These statistics form an empirical distribution of the sample statistic</li>
+            </ol>
+
+            <h3>Confidence Intervals</h3>
+            <p>
+                A <strong>confidence interval</strong> gives us a range of values that's likely to contain the true population parameter.
+                A 95% confidence interval means that if we were to repeat this process many times, about 95% of the intervals we construct
+                would contain the true population parameter.
+            </p>
+            <p>
+                <em>Note:</em> The population parameter is fixed—it's our interval that varies from sample to sample.
+                Some intervals will capture it, and some won't!
+            </p>
+        </section>
+
+        <section class="controls">
+            <div class="control-group">
+                <label for="sampleSize">Sample Size: <span id="sampleSizeValue">30</span></label>
+                <input type="range" id="sampleSize" min="10" max="200" value="30" step="10">
+            </div>
+
+            <div class="control-group">
+                <label for="confidenceLevel">Confidence Level: <span id="confidenceLevelValue">95</span>%</label>
+                <input type="range" id="confidenceLevel" min="80" max="99" value="95" step="1">
+            </div>
+
+            <div class="control-group">
+                <label for="speed">Animation Speed: <span id="speedValue">Normal</span></label>
+                <input type="range" id="speed" min="1" max="5" value="3" step="1">
+            </div>
+
+            <div class="button-group">
+                <button id="playPause" class="btn btn-primary">Start</button>
+                <button id="reset" class="btn btn-secondary">Reset</button>
+            </div>
+        </section>
+
+        <section class="visualization">
+            <div class="stats-panel">
+                <h3>Statistics</h3>
+                <div class="stat-card">
+                    <div class="stat-label">Samples Drawn</div>
+                    <div class="stat-value" id="samplesDrawn">0</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">CIs Containing μ</div>
+                    <div class="stat-value" id="cisCovered">0</div>
+                </div>
+                <div class="stat-card error">
+                    <div class="stat-label">CIs Missing μ</div>
+                    <div class="stat-value" id="cisMissed">0</div>
+                </div>
+                <div class="stat-card highlight">
+                    <div class="stat-label">Coverage Rate</div>
+                    <div class="stat-value" id="coverageRate">—</div>
+                </div>
+
+                <div class="legend">
+                    <h4>Legend</h4>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #7c9885;"></span>
+                        <span>CI contains μ (true mean)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #c17767;"></span>
+                        <span>CI misses μ</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-line"></span>
+                        <span>μ = population mean</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-panel">
+                    <h3>Confidence Intervals</h3>
+                    <p class="chart-description">Each horizontal line represents one confidence interval from a bootstrap sample</p>
+                    <canvas id="ciCanvas"></canvas>
+                </div>
+
+                <div class="chart-panel">
+                    <h3>Bootstrap Sampling Distribution</h3>
+                    <p class="chart-description">Distribution of sample means from all bootstrap samples</p>
+                    <canvas id="distributionCanvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="explanation-footer">
+            <h3>Interpreting the Results</h3>
+            <p>
+                As you run the simulation, watch how the coverage rate stabilizes around your chosen confidence level.
+                This demonstrates the <strong>long-run frequency</strong> interpretation of confidence intervals:
+                in repeated sampling, approximately 95% (or your chosen level) of confidence intervals will contain the true population parameter.
+            </p>
+            <p>
+                The intervals that miss the population mean (shown in red) aren't "wrong"—they're an expected part of the process.
+                We know that some percentage of intervals won't contain the true value, and that's built into our confidence level.
+            </p>
+        </section>
+
+        <footer>
+            <p>Created for Data 8: The Foundations of Data Science</p>
+            <p>Based on concepts from <a href="https://inferentialthinking.com" target="_blank">Inferential Thinking</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
