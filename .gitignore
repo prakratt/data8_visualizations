@@ -1,0 +1,16 @@
+# Vercel
+.vercel
+
+# Node modules (if you ever add npm packages)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
